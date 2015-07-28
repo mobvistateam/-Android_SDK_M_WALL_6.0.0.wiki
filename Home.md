@@ -89,7 +89,7 @@ Sample：
 1.确保sdk已经初始化   
 2.初始化MobvistaAdWall    
 3.通过MobvistaAdWall的preloadWall()方法在初始化的时候先预加载数据，提高数据显示速度
-4.在需要展示广告墙的时候通过调用MobvistaAdWall的clickWall()方法展示墙
+4.在需要展示广告墙的时候通过调用MobvistaAdWall的clickWall()方法展示墙，如果开发者需要选择墙里面优先展示某个页面，可以选择调用clickWall(int tab)
 5.在Activity的ondestroy方法中，通过MobvistaAdWall的release()方法释放MobvistaAdNative
 
 Sample：
