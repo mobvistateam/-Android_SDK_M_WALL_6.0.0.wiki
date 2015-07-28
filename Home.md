@@ -4,26 +4,23 @@
 
 The "M" version of MobvistaSDK.
     
-    
-### Quick Start
-> NOTES:
-> * The code samples in this document can be copy/pasted into your source code
-> * Please notice that "Quick Start" steps are **mandatory**
+## SDK功能简介
+* 1.native接入形式，即通过sdk的接口获取数据并且由开发者自行选择如何显示广告
+* 2.appwall接入形式，即开发者不需要关心如何展示广告，只需要提供appwall的入口，点击之后直接进入广告墙的展示
+* 3.聚合FaceBook广告功能
 
-
-***Including Mobvista SDK jar file***
-Copy **Mobvista_SDK_M_x.x.x.jar** file to the **“libs”** directory of your project.
-
-
-
-***Update your Manifest file***
+## 接入前的准备
+* 1.导入sdk_mobvista_360.jar到项目libs中
+* 2.导入AudienceNetwork.jar到项目libs中（如果不希望展示facebook广告可以忽略此步骤）
+* 3.配置sdk所需相关权限，如下：
 Under the main manifest tag, add the following permissions:
 ```xml
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
-    
+* 3.配置sdk使用广告墙所需声明，如下：
 And in application tag, add the following activity:'
 ```xml
     <!-- MobvistaSDK *begin* -->
@@ -35,27 +32,23 @@ And in application tag, add the following activity:'
 ```
     
     
-***Facebook SDK integration***
-> NOTES:
-> * Facebook needs android API level 9 or higher
-> * Facebook needs to improt AudienceNetwork.jar to your libs
+## FaceBook聚合功能特殊说明
+**FaceBook 需要 安卓API版本在 9 或者 9以上**
+**FaceBook 需要导入AudienceNetwork.jar到项目libs中**
 
-    
-    
-     
-### Shuffle Icon
-    
-***Shuffle Icon ad: an icon in your app, when user click it, Jump to GooglePlay which the ad is.***      
-steps:     
-1. initialization SDK   
-2. load ad data (campaign, see below)    
-3. create your UI stuff (the icon)    
-4. register the view (your icon in step 2) to SDK    
-5. release SDK
+## SDK的初始化和销毁
+* 1.建议开发者在Application中初始化sdk，即调用MobvistaAd.init(Context context,String appId, String appKey) ，初始化中没有任何网络等操作在后台执行，只是需要初始化sdk必要类
+* 2.建议开发者在app需要完全退出的时候销毁sdk,MobvistaAd.release()；
+
+## Native数据接口接入方法  
+1.确保sdk已经初始化   
+2.初始化MobvistaAdNative    
+3.通过MobvistaAdNative的loadAd(AdListener listener)方法加载数据   
+4. 通过registerView(View view, AdTrackingListener listener)注册广告显示的view到sdk，后续会在这个view点击的时候直接跳转广告展示  
+5. 在Activity的ondestroy方法中，通过MobvistaAdNative的release()方法释放MobvistaAdNative
     
 Sample：
 ```java
-
  //STEP1: Initialization the SDK
   MobvistaAd.init(this, "19293", "e4797d7195de4d743e8d8220d4ddb219");
  //STEP2: new nativeController
@@ -92,19 +85,15 @@ Sample：
 
 ```
     
-    
-    
-### Appwall
+## AppWall接入方法
+1.确保sdk已经初始化   
+2.初始化MobvistaAdWall    
+3.通过MobvistaAdWall的preloadWall()方法在初始化的时候先预加载数据，提高数据显示速度
+4.在需要展示广告墙的时候通过调用MobvistaAdWall的clickWall()方法展示墙
+5.在Activity的ondestroy方法中，通过MobvistaAdWall的release()方法释放MobvistaAdNative
 
-***Appwall ad: an icon in your app, when user click it, open a full-screen page to show tabs or list of apps***        
-steps:     
-1. initialization SDK   
-2. get icon drawable (optional)    
-3. show the wall    
-4. release SDK
-
+Sample：
 ```java
-
  //STEP1: new wallController
   wallAd = MobvistaAd.newAdWallController(this, "9", "448464445332858_460157654163537");
  //STEP2: preload data
@@ -143,16 +132,6 @@ steps:
   wallAd.release();
 
 ```
-     
-### Release the SDK
-     protected void onDestroy() {
-		mobvistaAd.release();
-		super.onDestroy();
-     }
-     
-
-
-
 
 **Entity Detail: Campaign**
 ```java
@@ -171,12 +150,8 @@ steps:
 
 ```
 
-### Code Obfuscation
-    
-> NOTE     
-> If you need to obfuscation your code with proguard, please exclude the mobvista's .jar file like this:    
-> and other jar files SDK needs    
-     
+## 混淆sdk
+建议开发者在混淆代码的时候添加如下代码到混淆规则中： 
 ```
 -keep class com.mobvista.** {*; } 
 -keep interface com.mobvista.** {*; } 
