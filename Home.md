@@ -50,9 +50,9 @@ And in application tag, add the following activity:'
 Sample：
 ```java
  //STEP1: Initialization the SDK
-  MobvistaAd.init(this, "19293", "e4797d7195de4d743e8d8220d4ddb219");
+  MobvistaAd.init(this, APPID, APPKEY);
  //STEP2: new nativeController
-  nativeAd = MobvistaAd.newNativeController(this, "10", "1611993839047594_1614040148842963");
+  nativeAd = MobvistaAd.newNativeController(this, UNITID, FACEBOOKID);
  //STEP3: Load native ad
   nativeAd.loadAd(new AdListener() {
       @Override
@@ -95,7 +95,7 @@ Sample：
 Sample：
 ```java
  //STEP1: new wallController
-  wallAd = MobvistaAd.newAdWallController(this, "9", "448464445332858_460157654163537");
+  wallAd = MobvistaAd.newAdWallController(this, UNITID, FACEBOOKID);
  //STEP2: preload data
  wallAd.preloadWall();//预加载墙的数据
  
