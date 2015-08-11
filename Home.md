@@ -147,6 +147,9 @@ Sample：
     private String iconUrl;       //icon url
 
     private String imageUrl;      //image url
+	
+    public String adCall;        //the string to show in the clickbutton
+
 
 ```
 
