@@ -138,8 +138,6 @@ Sample：
 
     private long id;
 
-    private String packageName;   //package name of this Campaign
-
     private String appName;       //app name of this Campaign
 
     private String appDesc;       //app description
