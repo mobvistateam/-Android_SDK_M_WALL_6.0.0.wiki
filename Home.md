@@ -10,7 +10,7 @@ The "M" version of MobvistaSDK.
 * 3.聚合FaceBook广告功能
 
 ## 接入前的准备
-* 1.导入sdk_mobvista_360.jar到项目libs中
+* 1.导入sdk_mobvista_360.jar和res.jar到项目libs中
 * 2.导入AudienceNetwork.jar到项目libs中（如果不希望展示facebook广告可以忽略此步骤）
 * 3.配置sdk所需相关权限，如下：
 Under the main manifest tag, add the following permissions:
